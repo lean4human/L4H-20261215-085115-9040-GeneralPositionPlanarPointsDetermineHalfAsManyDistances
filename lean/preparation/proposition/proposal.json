@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A$ is a finite set of distinct points in the Euclidean plane $\\mathbb{R}^2$. No three distinct points of $A$ lie on one line. Write $n=|A|$.",
+      "id": "point-set",
+      "lean_fragment": "  let Plane := EuclideanSpace ℝ (Fin 2)\n  ∀ A : Finset Plane,\n    (∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A,\n      x ≠ y → y ≠ z → x ≠ z → ¬ Collinear ℝ ({x, y, z} : Set Plane)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$ be the number of distinct distances determined by pairs of different points.",
+      "id": "distinct-distances",
+      "lean_fragment": "(A.offDiag.image fun p => dist p.1 p.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $D(A)\\ge \\lfloor n/2\\rfloor$?",
+      "id": "half-cardinality",
+      "lean_fragment": "A.card / 2 ≤ (A.offDiag.image fun p => dist p.1 p.2).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1cea0a2115ed3fe02d9e683999a041b5949468fc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement gives an exact test of the conjecture by collecting all positive distances between distinct points and counting each length once.",
+      "credit": "Endre Szemerédi proposed the bound, and Paul Erdős recorded it in 1975. Péter Ágoston and Krishnendu Bhowmick sharpened the rounding in Szemerédi’s lower bound. Bhowmick obtained a linear improvement.",
+      "motivation": "A regular polygon realizes the proposed minimum number of different lengths. The conjecture asks whether the same lower bound holds for any finite planar set with no collinear triple.",
+      "statement": "Let $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$ be the number of distinct distances determined by pairs of different points. Must $D(A)\\ge \\lfloor n/2\\rfloor$?",
+      "title": "Szemerédi’s conjecture on the total number of distinct distances in general position"
+    },
+    "zh": {
+      "contribution": "Lean 命题收集互异点对之间的全部距离，每种长度只计一次，并把计数与向下取整的点数一半比较。",
+      "credit": "恩德雷·塞迈雷迪提出猜想，保罗·埃尔德什于一九七五年记载。彼得·阿戈什通与克里希嫩杜·包米克改进了塞迈雷迪下界的整数取整，包米克还给出了线性改进。",
+      "motivation": "正多边形达到猜想的下界。猜想问任意无三点共线的有限平面点集，是否也至少确定这么多种长度。",
+      "statement": "令 $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$ 为互异点对确定的不同距离数。是否总有 $D(A)\\ge \\lfloor n/2\\rfloor$？",
+      "title": "塞迈雷迪关于一般位置平面点集不同距离总数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-085115-9040-GeneralPositionPlanarPointsDetermineHalfAsManyDistances",
+  "review_scope": {
+    "boundary_cases": "空集和单点集没有互异点对，均给出零与零的比较。两点集给出一个正距离，阈值为一。三点时阈值也是一，无三点共线的等边三角形恰有一种距离。",
+    "correspondence": {
+      "conclusion": "A.card / 2 取自然数商，要求它不超过所有互异点对距离的像集基数。",
+      "correspondence": "从原文列出的互异点取 Finset，反向可枚举任一非空 Finset。对称距离和像集去重保全原刊的全局计数，空集时两边均为零。",
+      "definitions": "第 99 页定义 Dₖ，其中维数二对应平面。冻结稿把它展开为所有互异点对欧氏距离所成的集合的基数，Lean 取同一个有限像集的基数。",
+      "hypotheses": "对欧氏实平面任意有限点集检验全部两两不同的三点，并要求其三元点集不共线。",
+      "reviewer": "site-review-dYLBr-i4nMr5tWM1K1ZbGHbca-qCzt7oAgivQAR6f-w",
+      "scope": "所录目标对应式（6）前的全局下界。式（6）中固定中心点的最大值与第 100 页 Altman 的凸多边形定理各有自己的量词和前提。",
+      "source_statement": "Erdős §1 印刷第 101 页式（6）前一句，在 Szemerédi 的署名下给出无三点共线时全局不同距离数至少是点数一半向下取整的猜想。"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的 EuclideanSpace、Collinear、dist、Finset.offDiag、Finset.image 和自然数除法。固定 Formal Conjectures 文件提供平行表述，供独立对照。",
+    "domains": "EuclideanSpace ℝ (Fin 2) 配备欧氏距离。A 是该平面的有限点集，点数和不同距离数均为自然数，距离值为实数。",
+    "nonvacuity": "正多边形任意三个顶点不共线，弦长由较短的循环间隔确定。各间隔从一到点数一半向下取整给出彼此不同的长度，因此每个至少为三的点数都有等号例。",
+    "preparer": "site-publication-1cea0a2115ed3fe02d9e683999a041b5949468fc",
+    "reviewer": "site-review-dYLBr-i4nMr5tWM1K1ZbGHbca-qCzt7oAgivQAR6f-w",
+    "source_sha256": "9d888701d488d8318111d1249a028d3c9975714e488bc00159897a4387476b78",
+    "target_digest": "f586ba09ec88053447a912b39c972ba0835d7d3a11f0dc7221de13528b06fa79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Endre Szemerédi"
+    ],
+    "locator": "Section 1, printed p. 101, Szemerédi’s conjecture in the sentence immediately before equation (6). Definitions on printed p. 99.",
+    "path": "README.md",
+    "prior_credit": "Szemerédi proposed the bound and proved a lower bound of order one third of the set size. Erdős recorded both. Péter Ágoston and Krishnendu Bhowmick improved the rounding. Bhowmick gave a further linear improvement in a preprint. The vertices of a regular polygon attain the conjectured lower bound.",
+    "revision": "1cea0a2115ed3fe02d9e683999a041b5949468fc",
+    "sha256": "9d888701d488d8318111d1249a028d3c9975714e488bc00159897a4387476b78"
+  },
+  "source_digest": "9d888701d488d8318111d1249a028d3c9975714e488bc00159897a4387476b78",
+  "sources": {
+    "README.md": {
+      "sha256": "9d888701d488d8318111d1249a028d3c9975714e488bc00159897a4387476b78"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Plane := EuclideanSpace ℝ (Fin 2)\n  ∀ A : Finset Plane,\n    (∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A,\n      x ≠ y → y ≠ z → x ≠ z → ¬ Collinear ℝ ({x, y, z} : Set Plane)) →\n    A.card / 2 ≤ (A.offDiag.image fun p => dist p.1 p.2).card\n",
+    "state": "preparing",
+    "target_digest": "f586ba09ec88053447a912b39c972ba0835d7d3a11f0dc7221de13528b06fa79"
+  },
+  "target_id": "proposition"
+}

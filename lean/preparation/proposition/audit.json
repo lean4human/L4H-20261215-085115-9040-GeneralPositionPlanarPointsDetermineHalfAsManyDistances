@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "点数小于三时任意三元组至少有两个位置同值，非共线假设自动成立。任一含共线互异三点的点集则无法满足该假设。",
+      "clause": "point-set",
+      "conclusion": "三点条件作为整个全局距离下界的前件。每个满足条件的点集都须满足同一个距离下界。",
+      "definitions": "EuclideanSpace ℝ (Fin 2) 给出二维实欧氏空间。Finset 表示有限且无重复元素的点集。A.card 是点数。",
+      "dependencies": "冻结文件直接使用 Mathlib 的 Finset 成员关系、实欧氏空间和 Collinear。固定上游的 NonTrilinear 展开为同一谓词的 Set.Triplewise。",
+      "hypotheses": "三个不等式在 x、y、z 两两不同时同时成立，¬ Collinear ℝ {x, y, z} 正好要求这三个点不在同一直线上。",
+      "nonvacuity": "例如正方形的四个顶点位于同一圆上，每条直线至多穿过该圆两点。它同时验证三点条件允许四点共圆。",
+      "quantifiers": "全称量化欧氏平面上的 Finset A。对 A 中所有有序三元组逐一施加三个两两不等的前提。",
+      "scope_and_credit": "这是 Erdős 第 101 页记载的 Szemerédi 一般位置假设，任意满足该假设的平面点集都在范围内，正好扩展第 100 页所述的凸多边形情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集与单点集的 offDiag 和距离像集都为空。两异点有两个相反次序的点对，但像集恰有一个正距离。",
+      "clause": "distinct-distances",
+      "conclusion": "像集基数统计点集所有互异点对实现的不同长度，反向点对和不同点对的相同长度都只计一次。",
+      "definitions": "距离使用标准欧氏度量。交换端点时 dist 值相同，Finset.image 把所有给出同一实数的点对归为同一个结果。",
+      "dependencies": "Mathlib 提供 Finset.offDiag、Finset.image 与度量的对称性。固定上游 metric 模块的 distanceSet 正是同一表达式。",
+      "hypotheses": "互异端点由 offDiag 保证，故对角项产生的零距离被排除。距离计数定义对任意有限平面点集都成立。",
+      "nonvacuity": "单位正方形的十二个有序互异点对只产生边长一和对角线长根号二。该例同时检验交换次序和跨点对去重。",
+      "quantifiers": "A.offDiag 遍历所有两个端点都在 A 中且端点不同的有序对，覆盖每个无向互异点对。",
+      "scope_and_credit": "该量对应 Erdős 第 99 页定义在维数二时的 D₂。第 101 页式（6）使用从一个指定点出发的 d₂。冻结稿采用全局距离数 D₂。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "点数零和一时商为零且距离像集为空，点数二和三时商为一。用奇数点数核对向下取整，例如五点时阈值为二。",
+      "clause": "half-cardinality",
+      "conclusion": "Lean 用小于等于写成下界在左、长度种数在右，与冻结稿中长度种数大于等于点数一半向下取整一致。",
+      "definitions": "A.card 的类型为 Nat，除以二得到向下取整的自然数商。右端是整个距离像集的自然数基数。",
+      "dependencies": "此比较依赖 Mathlib 的 Finset.card、自然数除法和自然数序关系，并使用上一条核实的全局距离像集。",
+      "hypotheses": "只需有限、位于实欧氏平面以及任意互异三点不共线。点数可为奇数或偶数，空集也在量化域中。",
+      "nonvacuity": "正五边形只有边长与对角线长两种距离，正六边形有三种距离。奇偶两例均达到猜想的自然数下界。",
+      "quantifiers": "对每一个满足无三点共线条件的有限点集要求该不等式。任一满足条件且长度种数低于阈值的点集足以否证全称命题。",
+      "scope_and_credit": "半数下界归于 Szemerédi，载于 Erdős 印刷第 101 页。2026 年两篇预印本给出较小的普适下界。比如点数为十时，它们给出的整数保证为四，猜想要求五。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cdbfccea0e1360803a4e7e76cce24edee243be4a8c74276f9c044e674a1dbb7c",
+  "repository": "lean4human/L4H-20261215-085115-9040-GeneralPositionPlanarPointsDetermineHalfAsManyDistances",
+  "reviewer_operation": "site-review-dYLBr-i4nMr5tWM1K1ZbGHbca-qCzt7oAgivQAR6f-w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 99 页定义欧氏点集的全局不同距离数，第 100 页给出正多边形等号例，第 101 页式（6）前一句给出 Szemerédi 对无三点共线点集的全局半数下界。有限点集、互异三点、欧氏距离和取整下界均出现在冻结目标里。任一非空 Finset 可枚举为原文的互异点列，空集给出恒真的零界。第 101 页紧接的单点半数命题与三分之一尺度结果均有各自的公式。两篇 2026 年的固定版本文献仍把全局半数界作为猜想，其较小下界的证明只提供部分进展。",
+  "source_digest": "9d888701d488d8318111d1249a028d3c9975714e488bc00159897a4387476b78",
+  "target_id": "proposition"
+}
