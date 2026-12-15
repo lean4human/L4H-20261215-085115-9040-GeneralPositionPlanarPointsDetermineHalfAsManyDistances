@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-085115-9040-GeneralPositionPlanarPointsDetermineHalfAsManyDistances",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f586ba09ec88053447a912b39c972ba0835d7d3a11f0dc7221de13528b06fa79",
+      "source": {
+        "revision": "e4ddfe279d75a43235c2d16e90f8eac7dc12dbd3",
+        "path": "README.md",
+        "sha256": "6f4799a420a2cbf610b4b5e59bac617455efc2a33ea62306549bc75237a25564",
+        "authors": [
+          "Endre Szemerédi"
+        ],
+        "locator": "Section 1, printed p. 101, Szemerédi’s conjecture in the sentence immediately before equation (6). Definitions on printed p. 99.",
+        "prior_credit": "Szemerédi proposed the bound and proved a lower bound of order one third of the set size. Erdős recorded both. Péter Ágoston and Krishnendu Bhowmick improved the rounding. Bhowmick gave a further linear improvement in a preprint. The vertices of a regular polygon attain the conjectured lower bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$ be the number of distinct distances determined by pairs of different points. Must $D(A)\\ge \\lfloor n/2\\rfloor$?",
+          "title": "Szemerédi’s conjecture on the total number of distinct distances in general position",
+          "value": "This fixes the sharp proposed threshold for the number of lengths realized by all pairs in a set with no collinear triple."
+        },
+        "zh": {
+          "statement": "令 $D(A)=|\\{\\|x-y\\|_2:x,y\\in A,\\ x\\ne y\\}|$ 为互异点对确定的不同距离数。是否总有 $D(A)\\ge \\lfloor n/2\\rfloor$？",
+          "title": "塞迈雷迪关于一般位置平面点集不同距离总数的猜想",
+          "value": "固定任意无三点共线平面点集的全局距离计数，并精确表述正多边形达到的猜想下界。"
+        }
+      }
+    }
+  }
 }
