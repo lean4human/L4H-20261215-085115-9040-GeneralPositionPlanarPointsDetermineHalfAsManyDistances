@@ -1,3 +1,19 @@
+# Szemerédi’s conjecture on the total number of distinct distances in general position
+
+## Original statement
+
+Let $D(A)=|\{\|x-y\|_2:x,y\in A,\ x\ne y\}|$ be the number of distinct distances determined by pairs of different points. Must $D(A)\ge \lfloor n/2\rfloor$?
+
+## Source or original work
+
+Endre Szemerédi’s conjecture, recorded by Paul Erdős in 1975, page 101, immediately before equation (6).
+
+## Definitions and assumptions
+
+$A$ is a finite set of distinct points in the Euclidean plane $\mathbb{R}^2$. No three distinct points of $A$ lie on one line. Write $n=|A|$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
